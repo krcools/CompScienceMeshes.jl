@@ -256,18 +256,15 @@ function meshrectangle_unit_tri_2graded(h::T, udim) where {T}
     @show xleft
     @show xright
 
-    I = SVector{3,Int}
-
     vertices = [point(T,xi,yj,0) for xi in x for yj in y]
-    faces = Vector{I}()
+    faces = Vector{SimplexGraph{3}}()
     for i in 1:length(x)-1
         for j in 1:length(y)-1
-            push!(faces, I(i + (j-1)*length(x), i + 1 + (j-1)*length(x), i + 1 + j*length(x)))
-            push!(faces, I(i + (j-1)*length(x), i + 1 + j*length(x), i + j*length(x)))
+            push!(faces, SimplexGraph(i + (j-1)*length(x), i + 1 + (j-1)*length(x), i + 1 + j*length(x)))
+            push!(faces, SimplexGraph(i + (j-1)*length(x), i + 1 + j*length(x), i + j*length(x)))
         end
     end
 
-    faces = [SimplexGraph(f) for f in faces]
     return Mesh(vertices, faces)
 end
 
@@ -287,14 +284,12 @@ function meshrectangle_unit_tri_2graded2(N::T, udim) where {T}
 
     @show x
 
-    I = SVector{3,Int}
-
     vertices = [point(U,xi,yj,0) for xi in x for yj in y]
-    faces = Vector{I}()
+    faces = Vector{SimplexGraph{3}}()
     for i in 1:length(x)-1
         for j in 1:length(y)-1
-            push!(faces, I(i + (j-1)*length(x), i + 1 + (j-1)*length(x), i + 1 + j*length(x)))
-            push!(faces, I(i + (j-1)*length(x), i + 1 + j*length(x), i + j*length(x)))
+            push!(faces, SimplexGraph(i + (j-1)*length(x), i + 1 + (j-1)*length(x), i + 1 + j*length(x)))
+            push!(faces, SimplexGraph(i + (j-1)*length(x), i + 1 + j*length(x), i + j*length(x)))
         end
     end
 
@@ -313,14 +308,12 @@ function meshrectangle_tri_2graded(l::T, b::T, N, udim) where {T}
 
     @show x
 
-    I = SVector{3,Int}
-
     vertices = [point(U,xi,yj,0) for xi in x for yj in y]
-    faces = Vector{I}()
+    faces = Vector{SimplexGraph{3}}()
     for i in 1:length(x)-1
         for j in 1:length(y)-1
-            push!(faces, I(i + (j-1)*length(x), i + 1 + (j-1)*length(x), i + 1 + j*length(x)))
-            push!(faces, I(i + (j-1)*length(x), i + 1 + j*length(x), i + j*length(x)))
+            push!(faces, SimplexGraph(i + (j-1)*length(x), i + 1 + (j-1)*length(x), i + 1 + j*length(x)))
+            push!(faces, SimplexGraph(i + (j-1)*length(x), i + 1 + j*length(x), i + j*length(x)))
         end
     end
 
